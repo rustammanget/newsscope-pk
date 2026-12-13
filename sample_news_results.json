@@ -1,0 +1,505 @@
+{
+ "version": 2,
+ "topic": "Azad Kashmir AJK آزاد کشمیر",
+ "keywords": [
+  "آزاد کشمیر",
+  "azad kashmir",
+  "azad jammu",
+  "ajk",
+  "muzaffarabad",
+  "mirpur",
+  "rawalakot",
+  "kotli",
+  "مظفرآباد",
+  "میرپور",
+  "راولاکوٹ",
+  "کوٹلی",
+  "poonch",
+  "sudhnoti",
+  "neelum",
+  "پونچھ",
+  "سدھنوتی",
+  "نیلم",
+  "آزاد جمو"
+ ],
+ "scope": "صرف پاکستان کے اندر کی خبریں اور پاکستانی نقطۂ نظر۔ پاکستان کے زیرِ انتظام کشمیر (آزاد جموں و کشمیر: مظفرآباد، میرپور، کوٹلی، راولاکوٹ وغیرہ) کے اندر کی خبریں۔ بھارتی زیرِ انتظام کشمیر اور میرپور خاص (سندھ) کی خبریں اس دائرے میں نہیں آتیں۔",
+ "window": {
+  "start": "2026-12-09",
+  "end": "2026-12-11",
+  "days": 3,
+  "timezone": "Asia/Karachi"
+ },
+ "generated_at": "2026-12-11T02:03+05:00",
+ "stats": {
+  "searches": 47,
+  "failed_searches": 0,
+  "found": 20,
+  "list_pages_dropped": 8,
+  "out_of_window": 9,
+  "screened": 12,
+  "irrelevant_dropped": 4,
+  "unchecked": 0,
+  "shown": 8,
+  "domains_searched": 28
+ },
+ "outlets": [
+  {
+   "domain": "geo.tv",
+   "found": 0,
+   "shown": 0
+  },
+  {
+   "domain": "arynews.tv",
+   "found": 1,
+   "shown": 0
+  },
+  {
+   "domain": "samaa.tv",
+   "found": 1,
+   "shown": 0
+  },
+  {
+   "domain": "dunyanews.tv",
+   "found": 3,
+   "shown": 0
+  },
+  {
+   "domain": "aaj.tv",
+   "found": 0,
+   "shown": 0
+  },
+  {
+   "domain": "92newshd.tv",
+   "found": 0,
+   "shown": 0
+  },
+  {
+   "domain": "humnews.pk",
+   "found": 2,
+   "shown": 0
+  },
+  {
+   "domain": "expressnews.tv",
+   "found": 0,
+   "shown": 0
+  },
+  {
+   "domain": "24newshd.tv",
+   "found": 0,
+   "shown": 0
+  },
+  {
+   "domain": "bolnews.com",
+   "found": 0,
+   "shown": 0
+  },
+  {
+   "domain": "dawn.com",
+   "found": 2,
+   "shown": 1
+  },
+  {
+   "domain": "tribune.com.pk",
+   "found": 1,
+   "shown": 0
+  },
+  {
+   "domain": "thenews.com.pk",
+   "found": 0,
+   "shown": 0
+  },
+  {
+   "domain": "brecorder.com",
+   "found": 0,
+   "shown": 0
+  },
+  {
+   "domain": "nation.com.pk",
+   "found": 1,
+   "shown": 0
+  },
+  {
+   "domain": "pakistantoday.com.pk",
+   "found": 0,
+   "shown": 0
+  },
+  {
+   "domain": "jang.com.pk",
+   "found": 1,
+   "shown": 1
+  },
+  {
+   "domain": "express.pk",
+   "found": 1,
+   "shown": 0
+  },
+  {
+   "domain": "dailytimes.com.pk",
+   "found": 0,
+   "shown": 0
+  },
+  {
+   "domain": "pakobserver.net",
+   "found": 0,
+   "shown": 0
+  },
+  {
+   "domain": "urdupoint.com",
+   "found": 2,
+   "shown": 2
+  },
+  {
+   "domain": "dunya.com.pk",
+   "found": 1,
+   "shown": 1
+  },
+  {
+   "domain": "nawaiwaqt.com.pk",
+   "found": 1,
+   "shown": 1
+  },
+  {
+   "domain": "dailypakistan.com.pk",
+   "found": 2,
+   "shown": 1
+  },
+  {
+   "domain": "dailyausaf.com",
+   "found": 0,
+   "shown": 0
+  },
+  {
+   "domain": "app.com.pk",
+   "found": 1,
+   "shown": 1
+  },
+  {
+   "domain": "radio.gov.pk",
+   "found": 0,
+   "shown": 0
+  },
+  {
+   "domain": "ptv.com.pk",
+   "found": 0,
+   "shown": 0
+  }
+ ],
+ "articles": [
+  {
+   "source": "jang.com.pk",
+   "title": "ہیومن رائٹس کی خلاف ورزیاں؟",
+   "headline_ur": "ہیومن رائٹس کی خلاف ورزیاں؟",
+   "url": "https://jang.com.pk/news/1640731",
+   "summary": "کشمیر کونسل ای یو کے چیئرمین علی رضا سید نے آزاد کشمیر میں دھرنے کے اختتام اور امن کی بحالی کا خیرمقدم کیا ہے۔ انہوں نے دھرنے کے پرامن اختتام پر اطمینان کا اظہار کیا ہے۔",
+   "emphasis": "اس ذریعے نے آزاد کشمیر میں امن کی بحالی اور دھرنے کے پرامن اختتام کو سراہنے پر زور دیا ہے۔",
+   "relevance": "main",
+   "datetime": "2026-12-10T04:00",
+   "date_status": "published",
+   "time_shown": true,
+   "date_approx": false,
+   "title_mismatch": true
+  },
+  {
+   "source": "urdupoint.com",
+   "title": "وزیراعظم آزاد کشمیر کا سو روزہ پلان، مظفرآباد میں صفائی ...",
+   "headline_ur": "وزیراعظم آزاد کشمیر کا سو روزہ پلان، مظفرآباد میں صفائی",
+   "url": "https://www.urdupoint.com/pakistan/news/muzaffarabad/kashmir/live-news-5039073.html",
+   "summary": "وزیراعظم آزاد کشمیر افتخار نے سو روزہ پلان کے تحت مظفرآباد میں صفائی کا نظام آؤٹ سورس کرنے کا اعلان کیا ہے۔ انہوں نے نوکری کے لیے سفارش کا نظام ختم کرکے میرٹ پر بھرتیاں کرنے کا عزم ظاہر کیا ہے۔",
+   "emphasis": "اس ذریعے نے وزیراعظم آزاد کشمیر کے سو روزہ پلان اور میرٹ پر بھرتیوں کے اعلان پر زور دیا ہے۔",
+   "relevance": "main",
+   "datetime": "2026-12-10T01:00",
+   "date_status": "published",
+   "time_shown": false,
+   "date_approx": true,
+   "title_mismatch": false
+  },
+  {
+   "source": "dunya.com.pk",
+   "title": "وزیراعظم آزاد کشمیر کا 30 سے 50 سرکاری سروسز ...",
+   "headline_ur": "وزیراعظم آزاد کشمیر کا 30 سے 50 سرکاری سروسز",
+   "url": "https://dunya.com.pk/index.php/dunya-headline/HeadLineRoznama/987369_1",
+   "summary": "وزیراعظم آزاد کشمیر افتخار نے سو روزہ پلان کے تحت 30 سے 50 سرکاری سروسز ڈیجیٹلائز کرنے کا اعلان کیا ہے۔ یہ اعلان مظفرآباد میں کیا گیا۔",
+   "emphasis": "اس ذریعے نے وزیراعظم آزاد کشمیر کی طرف سے سرکاری سروسز کو ڈیجیٹلائز کرنے کے اقدام پر زور دیا ہے۔",
+   "relevance": "main",
+   "datetime": "2026-12-10T01:00",
+   "date_status": "published",
+   "time_shown": false,
+   "date_approx": true,
+   "title_mismatch": false
+  },
+  {
+   "source": "urdupoint.com",
+   "title": "سپریم کورٹ آزاد جموں و کشمیر نے 13 نئے وکلاء کو انرولمنٹ سرٹیفکیٹ جاری کر دیے اُردو پوائنٹ پاکستان",
+   "headline_ur": "سپریم کورٹ آزاد جموں و کشمیر نے 13 نئے وکلاء کو انرولمنٹ سرٹیفکیٹ جاری کر دیے",
+   "url": "https://www.urdupoint.com/pakistan/news/muzaffarabad/kashmir/live-news-5039263.html",
+   "summary": "سپریم کورٹ آزاد جموں و کشمیر نے 13 نئے وکلاء کو انرولمنٹ سرٹیفکیٹ جاری کر دیے ہیں۔ مظفرآباد میں شائع ہونے والی اس خبر میں عدالت کی جانب سے وکلاء کو اسناد دینے کی تصدیق کی گئی ہے۔",
+   "emphasis": "اس ذریعے نے سپریم کورٹ آزاد جموں و کشمیر کی جانب سے نئے وکلاء کو انرولمنٹ سرٹیفکیٹ جاری کرنے پر زور دیا ہے۔",
+   "relevance": "main",
+   "datetime": "2026-12-09T18:52",
+   "date_status": "published",
+   "time_shown": true,
+   "date_approx": false,
+   "title_mismatch": false
+  },
+  {
+   "source": "dailypakistan.com.pk",
+   "title": "آزاد کشمیر میں اسلحہ لائسنس رجسٹریشن کی مدت میں 31 دسمبر تک توسیع",
+   "headline_ur": "آزاد کشمیر میں اسلحہ لائسنس رجسٹریشن کی مدت میں 31 دسمبر تک توسیع",
+   "url": "https://dailypakistan.com.pk/09-Dec-2026/1978296",
+   "summary": "آزاد کشمیر میں اسلحہ لائسنس کی رجسٹریشن کی مدت میں 31 دسمبر تک توسیع کر دی گئی ہے۔ محکمہ داخلہ کے مطابق مقررہ مدت میں رجسٹریشن نہ کرانے والے لائسنس منسوخ تصور ہوں گے اور غیر رجسٹرڈ اسلحہ رکھنے والوں کے خلاف قانونی کارروائی ہوگی۔",
+   "emphasis": "اس ذریعے نے آزاد کشمیر میں اسلحہ لائسنس رجسٹریشن کی آخری تاریخ میں توسیع اور غیر رجسٹرڈ اسلحہ پر کارروائی پر زور دیا ہے۔",
+   "relevance": "main",
+   "datetime": "2026-12-09T07:13",
+   "date_status": "published",
+   "time_shown": true,
+   "date_approx": false,
+   "title_mismatch": false
+  },
+  {
+   "source": "dawn.com",
+   "title": "AJK Election Commission to consult parties before scheduling polls in Poonch - Pakistan - DAWN.COM",
+   "headline_ur": "آزاد جموں و کشمیر الیکشن کمیشن پونچھ میں انتخابات کی تاریخ مقرر کرنے سے پہلے سیاسی جماعتوں سے مشاورت کرے گا",
+   "url": "https://www.dawn.com/news/2050008/ajk-election-commission-to-consult-parties-before-scheduling-polls-in-poonch",
+   "summary": "آزاد جموں و کشمیر الیکشن کمیشن نے پونچھ اور سدھنوتی اضلاع کے سات حلقوں میں انتخابات کرانے کے لیے نئی تیاریاں شروع کر دی ہیں۔ یہ پیش رفت جموں کشمیر جوائنٹ عوامی ایکشن کمیٹی کی جانب سے راولاکوٹ اور پونچھ ڈویژن کے دیگر حصوں میں تقریباً چھ ماہ طویل دھرنے ختم کرنے کے اعلان کے دو دن بعد سامنے آئی ہے۔",
+   "emphasis": "اس ذریعے نے آزاد جموں و کشمیر میں طویل دھرنوں کے خاتمے کے بعد انتخابی عمل کی بحالی اور سیاسی جماعتوں سے مشاورت کے اقدامات پر زور دیا ہے۔",
+   "relevance": "main",
+   "datetime": "2026-12-09T06:47",
+   "date_status": "published",
+   "time_shown": true,
+   "date_approx": false,
+   "title_mismatch": false
+  },
+  {
+   "source": "nawaiwaqt.com.pk",
+   "title": "وزیراعظم آزاد کشمیر کا 30 سے 50 سرکاری سروسز ...",
+   "headline_ur": "وزیراعظم آزاد کشمیر کا 30 سے 50 سرکاری سروسز ڈیجیٹلائز کرنے کا آغاز",
+   "url": "https://www.nawaiwaqt.com.pk/09-Dec-2026/2051471",
+   "summary": "وزیراعظم آزاد کشمیر نے سو روزہ پلان کے تحت 30 سے 50 سرکاری سروسز ڈیجیٹلائز کرنے کا آغاز کر دیا ہے۔",
+   "emphasis": "اس ذریعے نے آزاد کشمیر کے وزیراعظم کی جانب سے سو روزہ پلان کے تحت سرکاری سروسز کی ڈیجیٹلائزیشن اور ان کی مقررہ مدت میں تکمیل پر زور دیا ہے۔",
+   "relevance": "main",
+   "datetime": "2026-12-09T00:00",
+   "date_status": "from_url",
+   "time_shown": false,
+   "date_approx": false,
+   "title_mismatch": false
+  },
+  {
+   "source": "app.com.pk",
+   "title": "وفاقي وزير رانا محمد قاسم نون د آزاد جمو و كشمير صدر ډاكټر محمد نجيب خان سره وليدل – APP Pashto service",
+   "headline_ur": "وفاقی وزیر رانا محمد قاسم نون کی آزاد جموں و کشمیر کے صدر ڈاکٹر محمد نجیب خان سے ملاقات",
+   "url": "https://pashto.app.com.pk/pashto/306332",
+   "summary": "وفاقی وزیر اور کشمیر پارلیمانی امور کمیٹی کے چیئرمین رانا محمد قاسم نون نے آزاد جموں و کشمیر کے صدر ڈاکٹر محمد نجیب خان سے ملاقات کی۔ ملاقات میں کشمیر کے مسئلے، مقبوضہ جموں و کشمیر کی صورتحال اور آزاد کشمیر کے سیاسی اور عوامی حالات پر تبادلہ خیال کیا گیا۔",
+   "emphasis": "اس ذریعے نے وفاقی وزیر اور آزاد کشمیر کے صدر کی ملاقات میں کشمیر کے امور اور سیاسی صورتحال پر گفتگو پر زور دیا ہے۔",
+   "relevance": "main",
+   "datetime": "2026-12-09T01:00",
+   "date_status": "published",
+   "time_shown": false,
+   "date_approx": true,
+   "title_mismatch": false
+  }
+ ],
+ "comparison": {
+  "stories": [
+   {
+    "story": "وزیراعظم آزاد کشمیر کا سو روزہ پلان اور ڈیجیٹلائزیشن کا اعلان",
+    "sources": [
+     {
+      "source": "dunya.com.pk",
+      "framing": "اس ذریعے نے وزیراعظم آزاد کشمیر کی طرف سے سرکاری سروسز کو ڈیجیٹلائز کرنے کے اقدام پر زور دیا ہے۔"
+     },
+     {
+      "source": "nawaiwaqt.com.pk",
+      "framing": "اس ذریعے نے آزاد کشمیر کے وزیراعظم کی جانب سے سو روزہ پلان کے تحت سرکاری سروسز کی ڈیجیٹلائزیشن اور ان کی مقررہ مدت میں تکمیل پر زور دیا ہے۔"
+     }
+    ],
+    "wording": "",
+    "common": "وزیراعظم آزاد کشمیر نے سو روزہ پلان کے تحت 30 سے 50 سرکاری سروسز ڈیجیٹلائز کرنے کا اعلان یا آغاز کیا ہے۔",
+    "difference": "ایک خبر میں ڈیجیٹلائزیشن کا اعلان کرنے کا ذکر ہے جبکہ دوسری میں اس کے باقاعدہ آغاز کرنے کی بات کہی گئی ہے۔"
+   }
+  ],
+  "common": [
+   "وزیراعظم آزاد کشمیر کا سو روزہ پلان اور ڈیجیٹلائزیشن کا اعلان: وزیراعظم آزاد کشمیر نے سو روزہ پلان کے تحت 30 سے 50 سرکاری سروسز ڈیجیٹلائز کرنے کا اعلان یا آغاز کیا ہے۔"
+  ],
+  "differences": [
+   "وزیراعظم آزاد کشمیر کا سو روزہ پلان اور ڈیجیٹلائزیشن کا اعلان: ایک خبر میں ڈیجیٹلائزیشن کا اعلان کرنے کا ذکر ہے جبکہ دوسری میں اس کے باقاعدہ آغاز کرنے کی بات کہی گئی ہے۔"
+  ],
+  "conclusion": "اس مدت میں ایک واقعے کو ایک سے زیادہ ذرائع نے رپورٹ کیا: وزیراعظم آزاد کشمیر کا سو روزہ پلان اور ڈیجیٹلائزیشن کا اعلان۔ ہر واقعے کے نیچے دیکھیں کہ کس ذریعے نے کس پہلو پر زور دیا۔"
+ },
+ "dropped": [
+  {
+   "source": "aaj.tv",
+   "title": "TV - AAJ",
+   "url": "https://www.aaj.tv/tv",
+   "reason": "فہرست/ٹیگ/بلیٹن صفحہ، خبر نہیں"
+  },
+  {
+   "source": "bolnews.com",
+   "title": "Azad Kashmir latest updates News",
+   "url": "https://bolnews.com/tag/azad-kashmir-latest-updates",
+   "reason": "فہرست/ٹیگ/بلیٹن صفحہ، خبر نہیں"
+  },
+  {
+   "source": "express.pk",
+   "title": "ویب ڈیسک, Author at The Express News",
+   "url": "https://www.express.pk/author/2092/1",
+   "reason": "فہرست/ٹیگ/بلیٹن صفحہ، خبر نہیں"
+  },
+  {
+   "source": "urdupoint.com",
+   "title": "راولاکوٹ میں سونے کی قیمتیں، راولاکوٹ گولڈ مارکیٹ میں سونے کی قیمتیں | UrduPoint.com",
+   "url": "https://www.urdupoint.com/business/rawalakot-gold-rates-urdu.html",
+   "reason": "فہرست/ٹیگ/بلیٹن صفحہ، خبر نہیں"
+  },
+  {
+   "source": "nawaiwaqt.com.pk",
+   "title": "آزادکشمیر",
+   "url": "https://www.nawaiwaqt.com.pk/ajk",
+   "reason": "فہرست/ٹیگ/بلیٹن صفحہ، خبر نہیں"
+  },
+  {
+   "source": "nawaiwaqt.com.pk",
+   "title": "Dec 09, 2026 - آزاد کشمیر - 1,",
+   "url": "https://www.nawaiwaqt.com.pk/E-Paper/AJK/2026-12-09/page-1?no-wrapper",
+   "reason": "فہرست/ٹیگ/بلیٹن صفحہ، خبر نہیں"
+  },
+  {
+   "source": "nawaiwaqt.com.pk",
+   "title": "Dec 09, 2026 - کراچی - 1,",
+   "url": "https://www.nawaiwaqt.com.pk/E-Paper/karachi/2026-12-09/page-1?no-wrapper",
+   "reason": "فہرست/ٹیگ/بلیٹن صفحہ، خبر نہیں"
+  },
+  {
+   "source": "radio.gov.pk",
+   "title": "RADIO PAKISTAN",
+   "url": "https://www.radio.gov.pk/currentaffairs/08-12-2026/bart-kshmyryo-ky-hkyky-aoaz-ko-zyad-dyr-tk-dba-ny-skta-kl-gmaaaty-hryt-kanfrns",
+   "reason": "فہرست/ٹیگ/بلیٹن صفحہ، خبر نہیں"
+  },
+  {
+   "source": "humnews.pk",
+   "title": "ملک بھر میں بارشوں اور برفباری کے نئے سلسلے کی پیشگوئی - پاکستان - ہم نیوز",
+   "url": "https://www.humnews.pk/news/1000383",
+   "reason": "مدت سے باہر (2026-12-08)"
+  },
+  {
+   "source": "24newshd.tv",
+   "title": "AJK election commission eviews poll preparations for seven seats",
+   "url": "https://www.24newshd.tv/08-Dec-2026/ajk-election-commission-reviews-poll-preparations-seven-seats",
+   "reason": "مدت سے باہر (2026-12-08)"
+  },
+  {
+   "source": "dawn.com",
+   "title": "Steps to boost agriculture competitiveness discussed - Dawn",
+   "url": "https://www.dawn.com/news/2049785/steps-to-boost-agriculture-competitiveness-discussed",
+   "reason": "مدت سے باہر (2026-12-08)"
+  },
+  {
+   "source": "tribune.com.pk",
+   "title": "Nathan Fielder named TIME Entertainer of the Year after 'You Can See Everything' success - The Express Tribune",
+   "url": "https://tribune.com.pk/story/2644523/nathan-fielder-named-time-entertainer-of-the-year-after-you-can-see-everything-success",
+   "reason": "مدت سے باہر (2026-12-08)"
+  },
+  {
+   "source": "urdupoint.com",
+   "title": "چیف جسٹس آزاد کشمیر نے سپریم کورٹ میں عوامی سہولت مرکز کا افتتاح کردیا اُردو پوائنٹ پاکستان",
+   "url": "https://www.urdupoint.com/pakistan/news/muzaffarabad/kashmir/live-news-5037746.html",
+   "reason": "مدت سے باہر (2026-12-08)"
+  },
+  {
+   "source": "dailypakistan.com.pk",
+   "title": "آزاد کشمیر میں اسلحہ لائسنس کی رجسٹریشن کی مدت میں 31 دسمبر تک کی توسیع",
+   "url": "https://dailypakistan.com.pk/08-Dec-2026/1978212",
+   "reason": "مدت سے باہر (2026-12-08)"
+  },
+  {
+   "source": "dailyausaf.com",
+   "title": "آزاد کشمیر سرکاری ملازمتیں، عمر کی حد بڑھا کر 40 سال مقرر",
+   "url": "https://dailyausaf.com/latest-news/2026/12/08/305664",
+   "reason": "مدت سے باہر (2026-12-08)"
+  },
+  {
+   "source": "dailyausaf.com",
+   "title": "آزاد کشمیر کے 7 حلقوں میں انتخابات، الیکشن کمیشن نے ...",
+   "url": "https://dailyausaf.com/latest-news/2026/12/08/305670",
+   "reason": "مدت سے باہر (2026-12-08)"
+  },
+  {
+   "source": "dailyausaf.com",
+   "title": "آزاد کشمیر میں سرکاری ملازمتوں کے امیدواروں کے لیے بڑی ...",
+   "url": "https://dailyausaf.com/latest-news/2026/12/08/305654",
+   "reason": "مدت سے باہر (2026-12-08)"
+  },
+  {
+   "source": "samaa.tv",
+   "title": "ہر پاکستانی کو بنیادی سہولیات، انصاف اور تعلیم کی فراہمی ...",
+   "url": "https://urdu.samaa.tv/2087363861",
+   "reason": "عنوان/متن میں کلیدی لفظ نہیں اور اسکور کم"
+  },
+  {
+   "source": "dunyanews.tv",
+   "title": "لوئر دیر میں مکان کی چھت گرنے سے خاتون اور دو بچے جاں بحق",
+   "url": "https://urdu.dunyanews.tv/index.php/ur/Regional/987366",
+   "reason": "عنوان/متن میں کلیدی لفظ نہیں اور اسکور کم"
+  },
+  {
+   "source": "dunyanews.tv",
+   "title": "- Dunya News Urdu",
+   "url": "https://urdu.dunyanews.tv/index.php/ur/Business/987491",
+   "reason": "عنوان/متن میں کلیدی لفظ نہیں اور اسکور کم"
+  },
+  {
+   "source": "humnews.pk",
+   "title": "انسانی حقوق کا تحفظ مشترکہ ذمہ داری ہے، عالمی دن پر صدر",
+   "url": "https://www.humnews.pk/news/1000425",
+   "reason": "عنوان/متن میں کلیدی لفظ نہیں اور اسکور کم"
+  },
+  {
+   "source": "dawn.com",
+   "title": "Waterlogging, salinity degrading Sindh’s soil, warn experts - Dawn",
+   "url": "https://www.dawn.com/news/2049951",
+   "reason": "عنوان/متن میں کلیدی لفظ نہیں اور اسکور کم"
+  },
+  {
+   "source": "tribune.com.pk",
+   "title": "Naqvi urges political consensus on creation of new ...",
+   "url": "https://tribune.com.pk/story/2644735/naqvi-urges-political-consensus-on-creation-of-new-administrative-units?amp=1",
+   "reason": "عنوان/متن میں کلیدی لفظ نہیں اور اسکور کم"
+  },
+  {
+   "source": "nation.com.pk",
+   "title": "Ufone & Telenor Pakistan partner with PMAS Arid Agriculture University - The Nation (Pakistan )",
+   "url": "https://www.nation.com.pk/09-Dec-2026/ufone-telenor-pakistan-partner-pmas-arid-agriculture-university",
+   "reason": "عنوان/متن میں کلیدی لفظ نہیں اور اسکور کم"
+  },
+  {
+   "source": "dailypakistan.com.pk",
+   "title": "مسئلہ فلسطین اور مقبوضہ کشمیر کا منصفانہ حل پائیدار امن ...",
+   "url": "https://dailypakistan.com.pk/10-Dec-2026/1978662",
+   "reason": "عنوان/متن میں کلیدی لفظ نہیں اور اسکور کم"
+  },
+  {
+   "source": "dunyanews.tv",
+   "title": "اسرائیلی سیاست میں ہلچل، گادی آئزن کوٹ نے نیتن یاہو ...",
+   "url": "https://urdu.dunyanews.tv/index.php/ur/World/987433",
+   "reason": "صفحے کا متن سرخی سے میل نہیں کھاتا"
+  },
+  {
+   "source": "humnews.pk",
+   "title": "پنجاب اور بلوچستان کے مختلف علاقوں میں بارش، بالائی علاقوں میں برفباری کی پیشگوئی - پاکستان - ہم نیوز",
+   "url": "https://www.humnews.pk/news/1000406",
+   "reason": "Gemini: موضوع سے تعلق نہیں"
+  },
+  {
+   "source": "arynews.tv",
+   "title": "پاکستان کے جیم اسٹون ذخائر کی ممکنہ مالیت 450 ارب ڈالر سے زائد ہے، جنرل ریٹائرڈ ظفر اقبال",
+   "url": "https://urdu.arynews.tv/pakistan-gemstone-reserves-exceeds-450-billion",
+   "reason": "صرف جزوی ذکر / اصل موضوع علاقہ نہیں"
+  },
+  {
+   "source": "express.pk",
+   "title": "مقبوضہ کشمیر کا المیہ - ایکسپریس اردو",
+   "url": "https://www.express.pk/story/2848500/maqboza-kashmir-ka-almiyah-2848500",
+   "reason": "Gemini: موضوع سے تعلق نہیں"
+  }
+ ],
+ "note": "نوٹ: یہ خبریں 9 دسمبر 2026 سے 11 دسمبر 2026 تک کی ہیں۔ کل 8 خبریں، 7 ذرائع سے، نئی سے پرانی ترتیب میں۔"
+}

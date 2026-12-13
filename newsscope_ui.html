@@ -1,0 +1,564 @@
+<title>NewsScope PK</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap">
+<style>
+/* Layout concept: a wire-desk reading room. One calm column, day-by-day timeline, outlets compared side by side.
+Latin UI in Plex + Newsreader; all Urdu news text in Noto Nastaliq Urdu (embedded). */
+:root{
+--bg:#F1F4F2; --surface:#FFFFFF; --surface-2:#E8EEEB; --ink:#0F1F1A; --ink-2:#44564F; --ink-3:#6B7C75;
+--line:#D3DCD8; --accent:#0A6C4D; --accent-ink:#FFFFFF; --accent-soft:#DAEEE4;
+--warn:#7A4E00; --warn-soft:#FBF0D6; --warn-line:#E3CB8C;
+--info:#2F4F86; --info-soft:#E3EAF7;
+--f-head:"Newsreader",Georgia,"Times New Roman",serif;
+--f-ui:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+--f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+--f-ur:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq",serif;
+--r:10px;
+}
+@media (prefers-color-scheme: dark){
+:root:not([data-theme="light"]){
+--bg:#0C1411; --surface:#131D19; --surface-2:#1A2722; --ink:#E6EFEA; --ink-2:#A3B6AD; --ink-3:#7E918A;
+--line:#2A3A34; --accent:#4FCB9D; --accent-ink:#04231A; --accent-soft:#143427;
+--warn:#EBC066; --warn-soft:#2A2310; --warn-line:#5A4A1B;
+--info:#9DB8F0; --info-soft:#1B2640; color-scheme:dark;
+}
+}
+:root[data-theme="dark"]{
+--bg:#0C1411; --surface:#131D19; --surface-2:#1A2722; --ink:#E6EFEA; --ink-2:#A3B6AD; --ink-3:#7E918A;
+--line:#2A3A34; --accent:#4FCB9D; --accent-ink:#04231A; --accent-soft:#143427;
+--warn:#EBC066; --warn-soft:#2A2310; --warn-line:#5A4A1B;
+--info:#9DB8F0; --info-soft:#1B2640; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:400 15px/1.55 var(--f-ui);margin:0;
+padding-block:0 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+.wrap{max-width:980px;margin:0 auto}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.mono{font-family:var(--f-mono)}
+.ur{font-family:var(--f-ur);direction:rtl;text-align:right;unicode-bidi:plaintext}
+/* top bar */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0 8px}
+.brand{display:flex;align-items:center;gap:10px;font:600 17px var(--f-head);letter-spacing:.1px}
+.brand svg{width:26px;height:26px;color:var(--accent);flex:none}
+.top small{font:500 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);text-align:right}
+/* hero + search */
+.hero{padding:22px 0 8px}
+.eyebrow{font:500 11px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+h1{font:600 clamp(28px,6vw,44px)/1.1 var(--f-head);margin:8px 0 10px;text-wrap:balance;max-width:20ch}
+.lede{color:var(--ink-2);max-width:56ch;margin:0 0 18px}
+.search{display:flex;gap:8px;flex-wrap:wrap}
+.search .field{flex:1 1 260px;min-width:0;display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:0 12px}
+.search .field:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.search svg{width:18px;height:18px;color:var(--ink-3);flex:none}
+.search input{flex:1;min-width:0;border:0;background:transparent;padding:13px 0;outline:0}
+.btn{appearance:none;border:1px solid var(--line);background:var(--surface);border-radius:var(--r);padding:11px 16px;cursor:pointer;font-weight:500;min-height:44px}
+.btn:hover{border-color:var(--ink-3)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{filter:brightness(1.06)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.chips .lbl{font:500 12px var(--f-mono);color:var(--ink-3);letter-spacing:.04em}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:5px 12px;font-size:13px;cursor:pointer}
+.chip[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.fixed{display:inline-flex;align-items:center;gap:6px;font:500 12px var(--f-mono);color:var(--ink-2);margin-top:12px}
+.fixed svg{width:14px;height:14px}
+.sample{margin:18px 0 0;padding:10px 14px;border-radius:var(--r);background:var(--info-soft);color:var(--info);font-size:13px}
+.sample b{font-weight:600}
+/* no-run panel */
+.norun{margin-top:18px;border:1px dashed var(--ink-3);border-radius:var(--r);padding:18px;background:var(--surface)}
+.norun h2{font:600 20px var(--f-head);margin:0 0 6px}
+.norun p{margin:0 0 12px;color:var(--ink-2);max-width:62ch}
+.norun ol{margin:0 0 14px;padding-left:20px;color:var(--ink-2)}
+.norun li{margin:2px 0}
+pre.snip{margin:0 0 12px;padding:12px 14px;background:var(--surface-2);border-radius:8px;font:400 12.5px/1.6 var(--f-mono);overflow-x:auto;white-space:pre}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+/* run header */
+.run{margin-top:26px}
+.run h2.title{font:600 clamp(22px,4.5vw,30px)/1.2 var(--f-head);margin:0}
+.runmeta{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:6px;font:400 12.5px var(--f-mono);color:var(--ink-2)}
+.runmeta span{display:inline-flex;align-items:center;gap:6px}
+.pipe{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:16px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);overflow:hidden}
+.pipe div{padding:12px 14px;border-right:1px solid var(--line);min-width:0}
+.pipe div:last-child{border-right:0}
+.pipe b{display:block;font:600 24px/1.1 var(--f-head);font-variant-numeric:tabular-nums}
+.pipe span{display:block;font-size:12px;color:var(--ink-2);margin-top:4px;line-height:1.35}
+.pipe i{display:block;font:500 10.5px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);font-style:normal;margin-bottom:6px}
+.pipe .last b{color:var(--accent)}
+/* trust */
+.trust{margin-top:16px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+.trust summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;padding:13px 14px;font-weight:600}
+.trust summary::-webkit-details-marker{display:none}
+.trust summary svg{width:20px;height:20px;color:var(--accent);flex:none}
+.trust summary .chev{margin-left:auto;transition:transform .15s;color:var(--ink-3)}
+.trust[open] summary .chev{transform:rotate(180deg)}
+.trust ul{list-style:none;margin:0;padding:2px 14px 14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 22px}
+.trust li{display:flex;gap:10px;color:var(--ink-2);font-size:14px}
+.trust li svg{width:18px;height:18px;color:var(--accent);flex:none;margin-top:2px}
+.trust li b{color:var(--ink);font-weight:600;display:block}
+.trust .caveat{margin:0;padding:12px 14px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-2)}
+/* tabs */
+.tabsbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);margin-top:20px;padding:8px 0;border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{appearance:none;border:0;background:transparent;padding:9px 14px;border-radius:99px;cursor:pointer;font-weight:500;color:var(--ink-2);white-space:nowrap;min-height:40px}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--bg)}
+.tab .n{font:500 11px var(--f-mono);opacity:.75;margin-left:6px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0 4px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:99px;background:var(--surface);padding:3px}
+.seg button{appearance:none;border:0;background:transparent;padding:6px 12px;border-radius:99px;cursor:pointer;font-size:13px;color:var(--ink-2)}
+.seg button[aria-pressed="true"]{background:var(--accent-soft);color:var(--ink);font-weight:500}
+.tools input[type=search]{flex:1 1 180px;min-width:0;border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:8px 14px;font-size:13px}
+/* timeline */
+.day{margin-top:22px}
+.dayh{display:flex;align-items:baseline;gap:10px;margin:0 0 10px}
+.dayh h3{font:600 20px var(--f-head);margin:0}
+.dayh span{font:400 12px var(--f-mono);color:var(--ink-3)}
+.dayh.warn h3{color:var(--warn)}
+.warnbox{margin:0 0 12px;padding:10px 14px;border-radius:var(--r);background:var(--warn-soft);border:1px solid var(--warn-line);color:var(--warn);font-size:13px}
+.list{display:grid;gap:10px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px 12px}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:12.5px;color:var(--ink-2)}
+.meta .outlet{font-weight:600;color:var(--ink);display:inline-flex;align-items:center;gap:5px}
+.meta .outlet svg{width:14px;height:14px;color:var(--accent)}
+.meta .dom,.meta .time{font-family:var(--f-mono);font-size:12px;color:var(--ink-3)}
+.tag{font:500 11px var(--f-mono);padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--ink-2);letter-spacing:.02em}
+.tag.partial{background:var(--info-soft);color:var(--info);border-color:transparent}
+.tag.warn{background:var(--warn-soft);color:var(--warn);border-color:var(--warn-line)}
+.hl{font-weight:600;font-size:17px;line-height:2.05;margin:4px 0 0;color:var(--ink)}
+.orig{font-size:12.5px;color:var(--ink-3);margin:0;line-height:1.4}
+.sum{font-size:15px;line-height:2.15;margin:2px 0 0;color:var(--ink-2)}
+.open{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-size:13px;font-weight:500;color:var(--accent);text-decoration:none;padding:6px 0;min-height:32px}
+.open:hover{text-decoration:underline}
+.open svg{width:14px;height:14px}
+.empty{padding:26px 16px;text-align:center;color:var(--ink-2);border:1px dashed var(--line);border-radius:var(--r);margin-top:18px}
+/* compare */
+.story{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-top:14px}
+.story h3{font:600 18px/2 var(--f-ur);margin:0 0 6px;direction:rtl;text-align:right}
+.story .cnt{font:500 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.fr{display:grid;grid-template-columns:150px 1fr;gap:4px 16px;padding:10px 0;border-top:1px solid var(--line);align-items:start}
+.fr .who{font-weight:600;font-size:13.5px}
+.fr .who small{display:block;font:400 11.5px var(--f-mono);color:var(--ink-3)}
+.fr .what{font-size:15px;line-height:2.1;color:var(--ink-2)}
+.word{margin-top:8px;padding:10px 14px;border-radius:8px;background:var(--warn-soft);color:var(--ink)}
+.word b{display:block;font:500 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--warn);margin-bottom:2px}
+.word p{margin:0;font-size:15px;line-height:2.1}
+.blocks{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:14px}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.blk h4{margin:0 0 4px;font:500 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.blk ul{margin:0;padding:0 18px 0 0;direction:rtl}
+.blk li{font-size:15px;line-height:2.1;color:var(--ink-2)}
+.blk p{margin:0;font-size:15px;line-height:2.1;color:var(--ink-2)}
+.fine{font-size:12.5px;color:var(--ink-3);margin:14px 0 0}
+/* outlets */
+.outs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:16px}
+.out{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.out .nm{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.out .nm b{font-weight:600}
+.out .nm span{font:400 11.5px var(--f-mono);color:var(--ink-3);overflow-wrap:anywhere;text-align:right}
+.bar{height:6px;border-radius:99px;background:var(--surface-2);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.out .st{font-size:12.5px;color:var(--ink-2)}
+.out.none{background:transparent;border-style:dashed}
+.out.none .st{color:var(--ink-3)}
+footer.fine2{margin:34px 0 0;font-size:12.5px;color:var(--ink-3);max-width:70ch}
+/* final Urdu note */
+.note{margin-top:22px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:14px 18px 10px}
+.note small{display:block;font:500 11px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-bottom:2px}
+.note p{margin:0;font-size:16px;line-height:2.4}
+.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip:rect(0 0 0 0);pointer-events:none}
+.loader{margin-top:14px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+.loader summary{cursor:pointer;padding:12px 14px;font-weight:600;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.loader summary::-webkit-details-marker{display:none}
+.loader summary::after{content:"+";font:500 18px var(--f-mono);color:var(--ink-3)}
+.loader[open] summary::after{content:"\2212"}
+.lbody{padding:0 14px 14px;display:grid;gap:10px}
+.lbody p{margin:0;color:var(--ink-2);font-size:14px}
+.lbody textarea{width:100%;min-height:90px;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:10px;font:400 12px/1.5 var(--f-mono);resize:vertical}
+.loadmsg{font-weight:500}
+.loadmsg.ok{color:var(--accent)} .loadmsg.err{color:var(--warn)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:99px;font-size:13px;z-index:40;max-width:calc(100vw - 32px)}
+/* what you get */
+.get{margin-top:26px}
+.geth{font:600 clamp(20px,4vw,26px)/1.2 var(--f-head);margin:0 0 12px}
+.gets{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:10px}
+.gc{appearance:none;text-align:left;cursor:pointer;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 14px 12px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.gc:hover{border-color:var(--accent)}
+.gc svg{width:22px;height:22px;color:var(--accent)}
+.gc .k{font:500 10.5px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.gc b{font:600 26px/1.1 var(--f-head);font-variant-numeric:tabular-nums}
+.gc b small{font:400 13px var(--f-ui);color:var(--ink-2);margin-left:4px}
+.gc span.d{font-size:13px;line-height:1.45;color:var(--ink-2)}
+.steps{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.steps li{display:flex;align-items:center;gap:10px;color:var(--ink-3);font-size:14.5px}
+.steps li.now{color:var(--ink);font-weight:600}.steps li.done{color:var(--accent)}
+.steps .dot{width:10px;height:10px;border-radius:50%;border:2px solid currentColor;flex:none}
+.steps li.done .dot,.steps li.now .dot{background:currentColor}
+.norun.err h2{color:var(--warn)}
+.btn:disabled{opacity:.6;cursor:default}
+/* filtered out */
+.fgroup{margin-top:22px}
+.flist{display:grid;gap:8px;margin-top:8px}
+.frow{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:10px 14px;display:grid;gap:2px;min-width:0}
+.frow .ft{font-size:14.5px;line-height:1.5;overflow-wrap:anywhere}
+.frow .fm{font:400 12px var(--f-mono);color:var(--ink-3);overflow-wrap:anywhere}
+.frow a{font-size:13px;font-weight:500;color:var(--accent);text-decoration:none;display:inline-flex;gap:6px;align-items:center;min-height:30px}
+.frow a:hover{text-decoration:underline}
+.frow a svg{width:13px;height:13px}
+.fintro{margin:16px 0 0;padding:12px 14px;border-radius:var(--r);background:var(--accent-soft);color:var(--ink);font-size:14px}
+@media (max-width:640px){
+.pipe{grid-template-columns:repeat(2,1fr)}
+.pipe div:nth-child(2){border-right:0}
+.pipe div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+.fr{grid-template-columns:1fr}
+.top small{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* centred layout (header stays left) */
+.wrap{text-align:center}
+.hero h1,.hero .lede{margin-left:auto;margin-right:auto}
+.search{justify-content:center;max-width:560px;margin:0 auto}
+.search input{text-align:center}
+.chips,.runmeta,.dayh,.meta,.tools,.row,.fixed,.steps li,.trust li{justify-content:safe center}
+.tabs{justify-content:safe center}
+.fixed{display:flex}
+.chips .lbl{width:100%;text-align:center}
+.gc{align-items:center;text-align:center}
+.gc b small{margin-left:6px}
+.trust summary{justify-content:center}
+.trust summary .chev{margin-left:0}
+.trust li{text-align:left}
+.norun p,.norun ol{margin-left:auto;margin-right:auto}
+.steps{justify-content:center}
+.top{text-align:left}
+.ur,.hl,.sum,.what,.story h3,.blk li,.blk p,.note p,.blk ul{text-align:right}
+.ur,.hl,.sum,.what,.story h3,.blk li,.blk p,.note p{word-spacing:.12em}
+.hl{line-height:2.15}.sum{line-height:2.25}.what,.fr .what{line-height:2.2}.blk li,.blk p{line-height:2.2}.note p{line-height:2.5}
+</style>
+<div class="wrap">
+<header class="top">
+<div class="brand">
+<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M18 18l6 6"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>
+NewsScope PK
+</div>
+<small>Pakistan-only news agent</small>
+</header>
+<section class="hero">
+<div class="eyebrow">Pakistan news agent · multi-source</div>
+<h1>One Story, Different Angles</h1>
+<p class="lede">Pick A Topic. The Agent Reads 28 Pakistani TV Channels, Newspapers And State News Agencies.</p>
+<form class="search" id="sf" role="search" autocomplete="off">
+<label class="field" for="q">
+<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+<input id="q" type="search" placeholder="Type A Topic To Search..." aria-label="Topic">
+</label>
+<button class="btn primary" type="submit">Search</button>
+</form>
+<div class="chips" id="runchips"><span class="lbl">RUNS</span></div>
+<div class="fixed"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 4.5V8l2.5 1.5"/></svg><span id="winfixed">Fixed window: last 3 days, Pakistan Standard Time</span></div>
+</section>
+<section class="get" aria-labelledby="gethead">
+<h2 id="gethead" class="geth">What you get from one run</h2>
+<div class="gets" id="gets"></div>
+</section>
+<div id="norun" hidden></div>
+<main id="runview" class="run" hidden>
+<div style="margin-top:18px">
+<h2 class="title" id="rtitle"></h2>
+<div class="runmeta" id="rmeta"></div>
+<p class="fine" id="kwline" dir="auto" hidden></p>
+</div>
+<div class="pipe" id="pipe"></div>
+<details class="trust" open>
+<summary>
+<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2l6 2.5v5c0 4-2.6 6.6-6 8-3.4-1.4-6-4-6-8v-5L10 2z"/><path d="M7 10l2.2 2.2L13 8.2"/></svg>
+How every story is checked
+<svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg>
+</summary>
+<ul>
+<li><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5l3.2 3.2L14 5.5"/></svg><span><b>Fixed list of Pakistani outlets</b><span id="t-outlets">TV channels, newspapers and state agencies only.</span></span></li>
+<li><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5l3.2 3.2L14 5.5"/></svg><span><b>Date window set by code</b>Anything outside the window is removed by the program, not by the AI.</span></li>
+<li><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5l3.2 3.2L14 5.5"/></svg><span><b>Every story links to its source</b>Open the original page and read it yourself.</span></li>
+<li><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5l3.2 3.2L14 5.5"/></svg><span><b>AI reads and summarises only</b>It translates and summarises the text it found and is told not to add facts.</span></li>
+<li><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5l3.2 3.2L14 5.5"/></svg><span><b>Doubtful items are labelled</b>Partial mentions, undated stories and missing summaries are marked, never mixed in silently.</span></li>
+<li><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5l3.2 3.2L14 5.5"/></svg><span><b>Nothing is dropped silently</b>Every item the agent removed is listed under “Filtered out” with the reason.</span></li>
+</ul>
+<p class="caveat">The agent checks where a story came from and when, not whether it is true. AI summaries can contain mistakes, so open the original link for anything important.</p>
+</details>
+<div class="tabsbar">
+<div class="tabs" role="tablist" aria-label="Views">
+<button class="tab" role="tab" id="tab-timeline" data-tab="timeline" aria-selected="true">Timeline <span class="n" id="n-tl"></span></button>
+<button class="tab" role="tab" id="tab-compare" data-tab="compare" aria-selected="false">Compare</button>
+<button class="tab" role="tab" id="tab-outlets" data-tab="outlets" aria-selected="false">Outlets <span class="n" id="n-out"></span></button>
+<button class="tab" role="tab" id="tab-filtered" data-tab="filtered" aria-selected="false">Filtered out <span class="n" id="n-fl"></span></button>
+</div>
+</div>
+<section id="v-timeline" role="tabpanel" aria-labelledby="tab-timeline">
+<div class="tools">
+<div class="seg" id="relseg" role="group" aria-label="Show">
+<button type="button" data-rel="all" aria-pressed="true">All</button>
+<button type="button" data-rel="main" aria-pressed="false">Core</button>
+<button type="button" data-rel="partial" aria-pressed="false">Partial mentions</button>
+</div>
+<input type="search" id="flt" placeholder="Filter by outlet or word" aria-label="Filter results">
+</div>
+<div id="tl"></div>
+</section>
+<section id="v-compare" role="tabpanel" aria-labelledby="tab-compare" hidden></section>
+<section id="v-outlets" role="tabpanel" aria-labelledby="tab-outlets" hidden></section>
+<section id="v-filtered" role="tabpanel" aria-labelledby="tab-filtered" hidden></section>
+<footer class="fine2">Results come from the agent running in Google Colab. Type a topic at the top and the agent runs live in your Colab session. Built with LangGraph, Tavily search and Gemini 3.5 Flash-Lite; dates, filtering and ordering are done by plain Python code.</footer>
+<div class="note" id="notebox"><small>Note, in Urdu</small><p class="ur" lang="ur" dir="rtl" id="note"></p></div>
+</main>
+</div>
+<div class="toast" id="toast" hidden role="status"></div>
+<script>
+(function(){
+"use strict";
+var OUTLET={
+"geo.tv":"Geo News","arynews.tv":"ARY News","samaa.tv":"Samaa TV","dunyanews.tv":"Dunya News","aaj.tv":"Aaj News",
+"92newshd.tv":"92 News","humnews.pk":"Hum News","expressnews.tv":"Express News","24newshd.tv":"24 News","bolnews.com":"BOL News",
+"dawn.com":"Dawn","tribune.com.pk":"The Express Tribune","thenews.com.pk":"The News","brecorder.com":"Business Recorder",
+"nation.com.pk":"The Nation","pakistantoday.com.pk":"Pakistan Today","jang.com.pk":"Jang","express.pk":"Daily Express",
+"dailytimes.com.pk":"Daily Times","pakobserver.net":"Pakistan Observer","urdupoint.com":"UrduPoint",
+"dunya.com.pk":"Daily Dunya","nawaiwaqt.com.pk":"Nawa-i-Waqt","dailypakistan.com.pk":"Daily Pakistan","dailyausaf.com":"Daily Ausaf",
+"app.com.pk":"APP (Associated Press of Pakistan)","radio.gov.pk":"Radio Pakistan","ptv.com.pk":"PTV"
+};
+var MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+var DOW=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+var ICON_OPEN='<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 2.5H3a.5.5 0 00-.5.5v8a.5.5 0 00.5.5h8a.5.5 0 00.5-.5V8.5M8 2.5h3.5V6M11.5 2.5L6.5 7.5"/></svg>';
+var ICON_TICK='<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="On the source list" role="img"><circle cx="7" cy="7" r="5.6"/><path d="M4.5 7.2l1.8 1.8 3.2-3.6"/></svg>';
+var runs=[], cur=null, tab="timeline", relf="all", textf="";
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function safeUrl(u){try{var x=new URL(u);return (x.protocol==="https:"||x.protocol==="http:")?x.href:"#"}catch(e){return "#"}}
+function oname(d){return OUTLET[d]||d}
+function toast(m){var t=$("toast");t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(function(){t.hidden=true},3200)}
+function parseISO(s){ // "YYYY-MM-DDTHH:MM" kept as written (already Pakistan time)
+var m=/^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?/.exec(s||"");
+return m?{y:+m[1],mo:+m[2],d:+m[3],h:m[4]?+m[4]:0,mi:m[5]?+m[5]:0,key:m[1]+m[2]+m[3]}:null}
+function dayLabel(p){var dt=new Date(Date.UTC(p.y,p.mo-1,p.d));return DOW[dt.getUTCDay()]+" "+p.d+" "+MON[p.mo-1]+" "+p.y}
+function hm(p){return (p.h<10?"0":"")+p.h+":"+(p.mi<10?"0":"")+p.mi}
+function shortRange(w){var a=parseISO(w.start),b=parseISO(w.end);return a.d+" "+MON[a.mo-1]+" – "+b.d+" "+MON[b.mo-1]+" "+b.y}
+/* ---------- loading runs ---------- */
+function validRun(r){
+return r&&typeof r==="object"&&Array.isArray(r.articles)&&r.window&&r.window.start&&r.window.end&&typeof r.topic==="string";
+}
+function normRun(r){
+r.title=r.title||r.topic; r.keywords=Array.isArray(r.keywords)?r.keywords:[];
+r.stats=r.stats||{}; r.outlets=Array.isArray(r.outlets)?r.outlets:[]; r.comparison=r.comparison||{};
+r.articles=r.articles.filter(function(a){return a&&a.url&&a.source});
+return r;
+}
+function addRun(r,activate){
+r=normRun(r);
+for(var i=0;i<runs.length;i++){ if(runs[i].topic===r.topic&&runs[i].window.end===r.window.end&&!!runs[i].sample===!!r.sample){runs[i]=r;if(activate)cur=r;chips();return} }
+runs.push(r); if(activate)cur=r; chips();
+}
+function chips(){
+var box=$("runchips"); box.hidden=!runs.length; box.innerHTML='<span class="lbl">PREVIOUS</span>';
+runs.forEach(function(r){
+var b=document.createElement("button");b.type="button";b.className="chip";b.setAttribute("aria-pressed",String(r===cur));
+b.textContent=r.title+" · "+shortRange(r.window);
+b.onclick=function(){show(r)};box.appendChild(b);
+});
+}
+/* ---------- live search ---------- */
+var busy=false;
+function api(path,opt){return fetch(path,opt).then(function(r){return r.json().then(function(j){j._http=r.status;return j})})}
+function setBusy(b){busy=b;var bt=document.querySelector("#sf button");bt.disabled=b;bt.textContent=b?"Running…":"Search";$("q").disabled=b}
+function progressView(q,step,steps,elapsed){
+var n=$("norun");$("runview").hidden=true;n.hidden=false;
+var h='<div class="norun"><h2>Searching for “'+esc(q)+'”</h2><p>This takes about 2 to 4 minutes. Keep this page and the Colab cell open.</p><ol class="steps">';
+steps.forEach(function(s,i){h+='<li class="'+(i<step?'done':i===step?'now':'')+'"><span class="dot"></span>'+esc(s)+(i===step?' <small>…</small>':'')+'</li>'});
+n.innerHTML=h+'</ol><p class="fine">Running for '+elapsed+' s</p></div>';
+}
+var STEPS0=["Understanding the topic","Searching 28 outlets","Filtering by topic and date","Reading stories with AI","Comparing outlets"];
+function fail(msg){setBusy(false);var n=$("norun");n.hidden=false;n.innerHTML='<div class="norun err"><h2>The search did not finish</h2><p>'+esc(msg)+'</p></div>';if(cur){$("runview").hidden=false}}
+function poll(id,q,bad){
+api("api/status?id="+encodeURIComponent(id)).then(function(s){
+if(s.state==="running"){progressView(q,s.step,s.steps||STEPS0,s.elapsed);setTimeout(function(){poll(id,q,0)},2500)}
+else if(s.state==="done"){setBusy(false);$("norun").hidden=true;addRun(s.result,true);show(s.result);try{$("runview").scrollIntoView({block:"start"})}catch(e){}}
+else fail(s.error||"The run failed. Check the Colab cell output.")
+}).catch(function(){ if(bad<5)setTimeout(function(){poll(id,q,bad+1)},3000); else fail("Lost contact with Colab. Make sure the Colab cell is still running, then reload this page.")});
+}
+function startRun(q){
+if(busy)return;
+setBusy(true);progressView(q,0,STEPS0,0);
+api("api/start",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({topic:q})}).then(function(j){
+if(!j.id){fail(j.error||"Could not start.");return}
+poll(j.id,q,0)
+}).catch(function(){fail("Cannot reach the Colab server. Make sure the Colab cell is still running.")});
+}
+$("sf").addEventListener("submit",function(e){e.preventDefault();var q=$("q").value.trim();if(q.length<2){toast("Type a topic first");return}startRun(q)});
+/* ---------- views ---------- */
+function show(r){
+cur=r;$("norun").hidden=true;$("runview").hidden=false;chips();
+$("rtitle").textContent=r.title;
+var w=r.window,gen=r.generated_at?parseISO(r.generated_at):null;
+var outletsShown={};r.articles.forEach(function(a){outletsShown[a.source]=1});
+$("rmeta").innerHTML='<span>'+esc(shortRange(w))+'</span><span>Pakistan Standard Time</span>'+
+(gen?'<span>Generated '+gen.d+' '+MON[gen.mo-1]+' '+gen.y+'</span>':'')+
+'<span>'+r.articles.length+' stories from '+Object.keys(outletsShown).length+' outlets</span>';
+$("winfixed").textContent="Fixed window: "+w.days+" days ("+shortRange(w)+"), Pakistan Standard Time";
+var s=r.stats,ds=s.domains_searched||r.outlets.length||"—";
+var cells=[["Search",s.searches,"searches across "+ds+" outlets"],["Found",s.found,"stories inside the "+w.days+"-day window"],["Read",s.screened,"checked by the AI for relevance"],["Shown",r.articles.length,"after list pages and off-topic items are removed"]];
+$("pipe").innerHTML=cells.map(function(c,i){return '<div class="'+(i===3?'last':'')+'"><i>'+(i+1)+' · '+c[0]+'</i><b>'+esc(c[1]==null?"—":c[1])+'</b><span>'+esc(c[2])+'</span></div>'}).join("");
+$("t-outlets").textContent=ds+" TV channels, newspapers and state agencies, fixed in advance.";
+$("note").textContent=r.note||"";
+$("rmeta").insertAdjacentHTML("afterend",'');var kl=$("kwline");kl.hidden=!r.keywords.length;kl.textContent="Search words made by the AI: "+r.keywords.join(", ");
+$("notebox").hidden=!r.note;
+$("n-tl").textContent=r.articles.length;
+$("n-out").textContent=Object.keys(outletsShown).length+"/"+r.outlets.length;
+renderTL();renderCompare();renderOutlets();renderFiltered();renderGet();setTab(tab,true);
+}
+function setTab(t,quiet){
+tab=t;
+["timeline","compare","outlets","filtered"].forEach(function(k){
+$("v-"+k).hidden=k!==t;$("tab-"+k).setAttribute("aria-selected",String(k===t));
+});
+if(!quiet){try{history.replaceState(null,"","#"+t)}catch(e){}}
+}
+document.querySelectorAll(".tab").forEach(function(b){b.onclick=function(){setTab(b.dataset.tab)}});
+document.querySelectorAll("#relseg button").forEach(function(b){b.onclick=function(){
+relf=b.dataset.rel;document.querySelectorAll("#relseg button").forEach(function(x){x.setAttribute("aria-pressed",String(x===b))});renderTL()}});
+$("flt").addEventListener("input",function(e){textf=e.target.value.trim().toLowerCase();renderTL()});
+function sortKey(a){var p=parseISO(a.datetime);if(!p)return -1;return Number(p.key+(a.time_shown?(p.h<10?"0":"")+p.h+(p.mi<10?"0":"")+p.mi:"0000"))}
+function card(a){
+var p=parseISO(a.datetime),tags="";
+if(a.relevance==="partial")tags+='<span class="tag partial" title="The region is mentioned, but the story is mainly about something wider">Partial mention</span>';
+if(a.date_status==="from_url")tags+='<span class="tag" title="The date was read from the page address">Date from link</span>';
+if(a.date_status==="unknown")tags+='<span class="tag warn">Date not verified</span>';
+if(a.date_approx)tags+='<span class="tag warn" title="The source gave only an approximate time, so the day may be off by one">Date approximate</span>';
+if(a.title_mismatch)tags+='<span class="tag" title="The headline does not name the region; the text does. Open the link to confirm.">Headline lacks region</span>';
+if(a.relevance==="unchecked")tags+='<span class="tag warn">Not checked by AI</span>';
+var head=a.headline_ur||"",orig=a.title&&a.title!==head?a.title:"";
+var noSum=!a.summary||a.summary.charAt(0)==="(";
+return '<article class="card"><div class="meta"><span class="outlet">'+ICON_TICK+esc(oname(a.source))+'</span><span class="dom">'+esc(a.source)+'</span>'+
+(p&&a.time_shown?'<span class="time">'+hm(p)+' PKT</span>':'')+tags+'</div>'+
+(head?'<h3 class="hl ur" lang="ur" dir="rtl">'+esc(head)+'</h3>':'')+
+(orig?'<p class="orig" dir="auto">As published: '+esc(orig)+'</p>':'')+
+'<p class="sum ur" lang="ur" dir="rtl">'+esc(noSum?(a.summary||"(خلاصہ دستیاب نہیں؛ سرخی اور لنک دیکھیں)"):a.summary)+'</p>'+
+'<a class="open" href="'+esc(safeUrl(a.url))+'" target="_blank" rel="noopener noreferrer">Read the original at '+esc(a.source)+ICON_OPEN+'</a></article>';
+}
+function renderTL(){
+var r=cur,box=$("tl");if(!r)return;
+var list=r.articles.filter(function(a){
+if(relf==="main"&&a.relevance==="partial")return false;
+if(relf==="partial"&&a.relevance!=="partial")return false;
+if(textf){var h=(oname(a.source)+" "+a.source+" "+a.title+" "+(a.headline_ur||"")+" "+a.summary).toLowerCase();if(h.indexOf(textf)<0)return false}
+return true;
+}).sort(function(a,b){return sortKey(b)-sortKey(a)});
+if(!list.length){box.innerHTML='<div class="empty">No stories match this filter.</div>';return}
+var days={},order=[],undated=[];
+list.forEach(function(a){var p=parseISO(a.datetime);if(!p||a.date_status==="unknown"){undated.push(a);return}
+if(!days[p.key]){days[p.key]={p:p,items:[]};order.push(p.key)}days[p.key].items.push(a)});
+order.sort(function(a,b){return b-a});
+var h="";
+order.forEach(function(k){var d=days[k];h+='<section class="day"><div class="dayh"><h3>'+dayLabel(d.p)+'</h3><span>'+d.items.length+(d.items.length===1?' story':' stories')+'</span></div><div class="list">'+d.items.map(card).join("")+'</div></section>'});
+if(undated.length){
+h+='<section class="day"><div class="dayh warn"><h3>Date not verified</h3><span>'+undated.length+(undated.length===1?' story':' stories')+'</span></div>'+
+'<p class="warnbox">The outlet\'s page gave no usable date. These may be older than the window, so check the date on the original page.</p><div class="list">'+undated.map(card).join("")+'</div></section>';
+}
+box.innerHTML=h;
+}
+function renderCompare(){
+var c=cur.comparison,box=$("v-compare");
+if(!c||!c.stories){box.innerHTML='<div class="empty">A comparison needs at least two outlets covering the same story.</div>';return}
+if(c.failed){box.innerHTML='<div class="empty">The comparison could not be generated this time. Run the agent again; the news search results are cached, so only the AI step repeats.</div>';return}
+var counts={};cur.articles.forEach(function(a){counts[a.source]=(counts[a.source]||0)+1});
+var h='';
+if(c.stories.length){
+h+='<p class="fine" style="margin-top:16px">Same story, different outlets. Each line is the outlet\'s own angle, taken from its headline and text.</p>';
+c.stories.forEach(function(s,i){
+h+='<div class="story"><div class="cnt">Story '+(i+1)+' · '+s.sources.length+' outlets</div><h3 lang="ur" dir="rtl">'+esc(s.story)+'</h3>'+
+s.sources.map(function(x){return '<div class="fr"><div class="who">'+esc(oname(x.source))+'<small>'+esc(x.source)+(counts[x.source]===1?' · single story':'')+'</small></div><div class="what ur" lang="ur" dir="rtl">'+esc(x.framing)+'</div></div>'}).join("")+
+(s.wording?'<div class="word"><b>Wording difference</b><p class="ur" lang="ur" dir="rtl">'+esc(s.wording)+'</p></div>':'')+'</div>';
+});
+}else h+='<div class="empty">No story was covered by two or more outlets in this window.</div>';
+var blocks='';
+if(c.common&&c.common.length)blocks+='<div class="blk"><h4>Common ground</h4><ul class="ur" lang="ur">'+c.common.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul></div>';
+blocks+='<div class="blk"><h4>Clear differences</h4>'+((c.differences&&c.differences.length)?'<ul class="ur" lang="ur">'+c.differences.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul>':'<p class="ur" lang="ur">خلاصوں میں کوئی واضح فرق درج نہیں۔</p>')+'</div>';
+if(c.conclusion)blocks+='<div class="blk"><h4>Overall</h4><p class="ur" lang="ur" dir="rtl">'+esc(c.conclusion)+'</p></div>';
+h+='<div class="blocks">'+blocks+'</div><p class="fine">Differences are listed only when they are written in the headlines or summaries. The AI is told not to guess.</p>';
+box.innerHTML=h;
+}
+function renderOutlets(){
+var r=cur,box=$("v-outlets");
+var max=1;r.outlets.forEach(function(o){if(o.shown>max)max=o.shown});
+var live=r.outlets.filter(function(o){return o.shown>0}).length;
+var h='<p class="fine" style="margin-top:16px">'+live+' of '+r.outlets.length+' outlets on the list had stories in this window. Outlets with nothing are shown too, so a quiet outlet is never hidden.</p><div class="outs">';
+r.outlets.slice().sort(function(a,b){return b.shown-a.shown||b.found-a.found}).forEach(function(o){
+var st=o.shown>0?o.shown+(o.shown===1?' story shown':' stories shown'):(o.found>0?'Found items, all filtered out':'No results in this window');
+h+='<div class="out'+(o.shown>0?'':' none')+'"><div class="nm"><b>'+esc(oname(o.domain))+'</b><span>'+esc(o.domain)+'</span></div><div class="bar"><i style="width:'+Math.round(100*o.shown/max)+'%"></i></div><div class="st">'+st+'</div></div>';
+});
+box.innerHTML=h+'</div><p class="fine">An outlet can be empty because it published nothing on the topic, or because the news search does not index it. Either way the agent reports it.</p>';
+}
+var RS={
+window:["Outside the date window","The story is real but older (or newer) than the window, so the code removed it."],
+keyword:["No topic word found","Neither the headline nor the text mentions the topic, and the search score was low."],
+ai:["Judged off-topic by the AI","The AI read it and decided it is not about the topic, or is about a different region."],
+partial:["Only a partial mention","The region is mentioned, but the story is mainly about something wider."],
+mismatch:["Text did not match its headline","The page text came from a different story, so it could not be trusted."],
+page:["Not an article","A list, tag, author, e-paper or bulletin page rather than one news story."],
+nodate:["Date unknown","No usable date was found, and undated stories are not shown."],
+limit:["Over the reading limit","To protect the AI quota, the agent reads at most 40 stories per run, newest first. Search a narrower topic to see these."],
+other:["Other",""]
+};
+var RORDER=["limit","window","keyword","ai","partial","mismatch","page","nodate","other"];
+function rkey(r){r=r||"";
+if(r.indexOf("ایک رن")===0)return "limit";if(r.indexOf("فہرست")===0)return "page";if(r.indexOf("مدت سے باہر")===0)return "window";
+if(r.indexOf("عنوان/متن")===0)return "keyword";if(r.indexOf("صفحے کا متن")===0)return "mismatch";
+if(r.indexOf("Gemini")===0)return "ai";if(r.indexOf("صرف جزوی")===0)return "partial";
+if(r.indexOf("تاریخ")===0)return "nodate";return "other"}
+function renderFiltered(){
+var r=cur,box=$("v-filtered"),d=Array.isArray(r.dropped)?r.dropped:null;
+$("n-fl").textContent=d?d.length:"";
+if(!d){box.innerHTML='<div class="empty">This results file has no list of removed items. Run the latest version of the agent to get one.</div>';return}
+if(!d.length){box.innerHTML='<div class="empty">The agent did not remove anything in this run.</div>';return}
+var g={};d.forEach(function(x){var k=rkey(x.reason);(g[k]=g[k]||[]).push(x)});
+var h='<p class="fintro">The agent removed <b>'+d.length+'</b> items from this run. Each one is listed with the reason, so you can check that no real story was lost.</p>';
+RORDER.forEach(function(k){
+var L=g[k];if(!L)return;
+h+='<section class="fgroup"><div class="dayh"><h3>'+esc(RS[k][0])+'</h3><span>'+L.length+(L.length===1?' item':' items')+'</span></div>'+(RS[k][1]?'<p class="fine" style="margin:0">'+esc(RS[k][1])+'</p>':'')+'<div class="flist">'+
+L.map(function(x){
+var m=/\((\d{4})-(\d{2})-(\d{2})\)/.exec(x.reason||""),extra=m?' · dated '+(+m[3])+' '+MON[+m[2]-1]:'';
+return '<div class="frow"><div class="ft" dir="auto">'+esc(x.title||x.url)+'</div><div class="fm">'+esc(oname(x.source))+' · '+esc(x.source)+extra+'</div>'+
+'<a href="'+esc(safeUrl(x.url))+'" target="_blank" rel="noopener noreferrer">Open the page'+ICON_OPEN+'</a></div>'}).join("")+'</div></section>';
+});
+box.innerHTML=h;
+}
+function renderGet(){
+var r=cur||{articles:[],outlets:[],comparison:{},dropped:null,window:null},c=r.comparison||{},ns=(c.stories||[]).length,live=r.outlets.filter(function(o){return o.shown>0}).length,
+nd=Array.isArray(r.dropped)?r.dropped.length:null,w=r.window;
+var IC={
+tl:'<svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M6 3v16"/><circle cx="6" cy="6" r="1.8"/><circle cx="6" cy="12" r="1.8"/><circle cx="6" cy="18" r="1.8"/><path d="M11 6h8M11 12h6M11 18h8"/></svg>',
+cmp:'<svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="7" height="14" rx="1.5"/><rect x="12" y="4" width="7" height="14" rx="1.5"/><path d="M5.5 8h2M14.5 8h2M5.5 11h2M14.5 11h2"/></svg>',
+out:'<svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="3" y="12" width="3.5" height="7"/><rect x="9.2" y="7" width="3.5" height="12"/><rect x="15.5" y="3" width="3.5" height="16"/></svg>',
+fl:'<svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h16l-6 7v5l-4 2v-7L3 5z"/></svg>',
+nt:'<svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="15" height="14" rx="2"/><path d="M3.5 9h15M8 3v4M14 3v4"/></svg>'
+};
+var cards=[
+["timeline",IC.tl,"Timeline",cur?r.articles.length:"—","stories","Newest first, grouped by day. Each card has an Urdu headline, a short Urdu summary and a link to the original page."],
+["compare",IC.cmp,"Compare",cur?ns:"—",ns===1?"shared story":"shared stories","Where two or more outlets covered the same event, see each outlet\'s angle side by side."],
+["outlets",IC.out,"Outlets",cur?live+" / "+r.outlets.length:"—","with stories","Every outlet on the list is shown, including the silent ones, so a gap is never hidden."],
+["filtered",IC.fl,"Filtered out",nd==null?"—":nd,"items","Everything the agent removed, with the reason, so you can check it did not drop a real story."],
+["note",IC.nt,"Date note",w?w.days:3,"days","A closing note in Urdu states exactly which dates the run covers"+(w?" ("+shortRange(w)+")":"")+"."]
+];
+$("gets").innerHTML=cards.map(function(c){
+return '<button type="button" class="gc" data-go="'+c[0]+'">'+c[1]+'<span class="k">'+c[2]+'</span><b>'+esc(c[3])+'<small>'+esc(c[4])+'</small></b><span class="d">'+esc(c[5])+'</span></button>'}).join("");
+document.querySelectorAll(".gc").forEach(function(b){b.onclick=function(){
+var k=b.dataset.go;
+if(!cur){toast("Run a search first");$("q").focus();return}
+if(k==="note"){var n=$("notebox");try{n.scrollIntoView({behavior:"smooth",block:"center"})}catch(e){}return}
+setTab(k);try{document.querySelector(".tabsbar").scrollIntoView({behavior:"smooth",block:"start"})}catch(e){}}});
+}
+/* ---------- start ---------- */
+var h=(location.hash||"").replace("#","");if(h==="compare"||h==="outlets"||h==="timeline"||h==="filtered")tab=h;
+renderGet();chips();
+api("api/runs").then(function(l){if(Array.isArray(l)&&l.length){l.forEach(function(r){if(validRun(r))addRun(r,false)});show(runs[runs.length-1])}}).catch(function(){});
+})();
+</script>
