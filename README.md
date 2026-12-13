@@ -49,7 +49,7 @@ Other design choices:
 You need two free keys: a [Gemini API key](https://aistudio.google.com/apikey) and a [Tavily API key](https://tavily.com).
 
 1. Open `NewsScope_PK.ipynb` in Colab.
-2. In Colab, open the key icon (Secrets) and add `GOOGLE_API_KEY` and `TAVILY_API_KEY`. Turn on notebook access for both.
+2. In Colab, open the key icon (Secrets) and add your Gemini key as `GOOGLE_API_KEY` (the name `GEMINI_API_KEY` also works) and your Tavily key as `TAVILY_API_KEY`. Turn on notebook access for both.
 3. Run the three cells in order. Cell 3 prints a link. Open it in the same browser where you are signed in to Google, type a topic and press Search.
 
 A search takes about 2 to 4 minutes. Keep the Colab cell running while you use the page.
